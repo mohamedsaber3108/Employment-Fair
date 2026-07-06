@@ -1,0 +1,473 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   USAM Implement Fair — Brand Tokens
+   Source: USAM Brand Identity PDF + V3 Master Build Doc § 4
+   ============================================================ */
+
+:root {
+  /* ---- USAM brand palette ---- */
+  --usam-primary: #0a3836;        /* Deep Forest Teal */
+  --usam-primary-hover: #0d4f4c;
+  --usam-primary-glow: #1a6b67;
+  --usam-accent-soft: #becfcf;
+  --usam-neutral: #c6c6c5;
+  --usam-light: #ececec;
+  --usam-bg-darkest: #061f1e;
+  --usam-bg-card: #f7fafa;
+  --usam-text-primary: #0d1f1e;
+  --usam-text-muted: #6b7c7b;
+  --usam-border: #d8e4e4;
+  --usam-success: #1a8a6e;
+  --usam-warning: #c8863a;
+  --usam-error: #c84a3a;
+  --usam-gold: #c4a44a;
+
+  /* ---- shadcn semantic tokens (mapped onto USAM palette) ---- */
+  --radius: 0.75rem;
+  --background: #ffffff;
+  --foreground: var(--usam-text-primary);
+  --card: var(--usam-bg-card);
+  --card-foreground: var(--usam-text-primary);
+  --popover: #ffffff;
+  --popover-foreground: var(--usam-text-primary);
+  --primary: var(--usam-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--usam-accent-soft);
+  --secondary-foreground: var(--usam-primary);
+  --muted: var(--usam-light);
+  --muted-foreground: var(--usam-text-muted);
+  --accent: var(--usam-accent-soft);
+  --accent-foreground: var(--usam-primary);
+  --destructive: var(--usam-error);
+  --destructive-foreground: #ffffff;
+  --border: var(--usam-border);
+  --input: var(--usam-border);
+  --ring: var(--usam-primary-glow);
+  --chart-1: var(--usam-primary);
+  --chart-2: var(--usam-primary-glow);
+  --chart-3: var(--usam-accent-soft);
+  --chart-4: var(--usam-gold);
+  --chart-5: var(--usam-success);
+  --sidebar: var(--usam-bg-darkest);
+  --sidebar-foreground: #ececec;
+  --sidebar-primary: var(--usam-primary-glow);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(255, 255, 255, 0.06);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: var(--usam-primary-glow);
+}
+
+.dark {
+  --background: var(--usam-bg-darkest);
+  --foreground: #ececec;
+  --card: #0d2826;
+  --card-foreground: #ececec;
+  --popover: #0d2826;
+  --popover-foreground: #ececec;
+  --primary: #becfcf;
+  --primary-foreground: var(--usam-bg-darkest);
+  --secondary: rgba(255, 255, 255, 0.08);
+  --secondary-foreground: #ececec;
+  --muted: rgba(255, 255, 255, 0.06);
+  --muted-foreground: #9fb1b0;
+  --accent: rgba(255, 255, 255, 0.08);
+  --accent-foreground: #ececec;
+  --destructive: var(--usam-error);
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: var(--usam-primary-glow);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  /* shadcn-style semantic colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Direct USAM color tokens — bg-usam-primary, text-usam-gold, etc. */
+  --color-usam-primary: var(--usam-primary);
+  --color-usam-primary-hover: var(--usam-primary-hover);
+  --color-usam-primary-glow: var(--usam-primary-glow);
+  --color-usam-accent-soft: var(--usam-accent-soft);
+  --color-usam-neutral: var(--usam-neutral);
+  --color-usam-light: var(--usam-light);
+  --color-usam-bg-darkest: var(--usam-bg-darkest);
+  --color-usam-bg-card: var(--usam-bg-card);
+  --color-usam-text-primary: var(--usam-text-primary);
+  --color-usam-text-muted: var(--usam-text-muted);
+  --color-usam-border: var(--usam-border);
+  --color-usam-success: var(--usam-success);
+  --color-usam-warning: var(--usam-warning);
+  --color-usam-error: var(--usam-error);
+  --color-usam-gold: var(--usam-gold);
+
+  /* Type families — loaded via <link> in __root.tsx */
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "Noto Kufi Arabic", "Manrope", sans-serif;
+
+  /* USAM custom shadows */
+  --shadow-usam-sm: 0 1px 2px rgba(10, 56, 54, 0.06);
+  --shadow-usam-md: 0 4px 16px rgba(10, 56, 54, 0.08);
+  --shadow-usam-lg: 0 12px 32px rgba(10, 56, 54, 0.12);
+  --shadow-usam-xl: 0 24px 64px rgba(10, 56, 54, 0.16);
+  --shadow-usam-glow: 0 0 32px rgba(26, 107, 103, 0.35);
+}
+
+/* USAM brand pattern — Arabic letterform-inspired watermark */
+@utility usam-pattern-light {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><g fill='none' stroke='%230a3836' stroke-opacity='0.06' stroke-width='1.2'><circle cx='40' cy='40' r='22'/><circle cx='120' cy='40' r='22'/><circle cx='40' cy='120' r='22'/><circle cx='120' cy='120' r='22'/><path d='M40 18v44M120 18v44M40 98v44M120 98v44'/></g></svg>");
+  background-repeat: repeat;
+}
+
+@utility usam-pattern-dark {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><g fill='none' stroke='%23becfcf' stroke-opacity='0.08' stroke-width='1.2'><circle cx='40' cy='40' r='22'/><circle cx='120' cy='40' r='22'/><circle cx='40' cy='120' r='22'/><circle cx='120' cy='120' r='22'/><path d='M40 18v44M120 18v44M40 98v44M120 98v44'/></g></svg>");
+  background-repeat: repeat;
+}
+
+@utility live-pulse {
+  animation: usam-pulse 2s ease-in-out infinite;
+}
+
+@utility pattern-float {
+  animation: usam-pattern-float 40s ease-in-out infinite;
+}
+
+@keyframes usam-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(26, 138, 110, 0.55); }
+  50% { box-shadow: 0 0 0 10px rgba(26, 138, 110, 0); }
+}
+
+@keyframes usam-pattern-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+@keyframes usam-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@utility shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.6) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: usam-shimmer 1.6s ease-in-out infinite;
+}
+
+/* ============================================================
+   Hero background system — orbs, particles, grid, packed pulse
+   ============================================================ */
+@keyframes usam-orb-1 {
+  0%   { transform: translate(-30px, -20px); }
+  100% { transform: translate(30px, 20px); }
+}
+@keyframes usam-orb-2 {
+  0%   { transform: scale(0.9) rotate(0deg); }
+  100% { transform: scale(1.1) rotate(8deg); }
+}
+@keyframes usam-orb-3 {
+  0%   { transform: translateY(-40px); }
+  100% { transform: translateY(0); }
+}
+@keyframes usam-particle-drift {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  10%  { opacity: 0.3; }
+  90%  { opacity: 0.3; }
+  100% { transform: translate(var(--x, 10px), -40px); opacity: 0; }
+}
+@keyframes usam-packed-pulse {
+  0%, 100% { border-color: rgba(200, 74, 58, 0.8); }
+  50%      { border-color: rgba(200, 74, 58, 1); }
+}
+
+@utility hero-orb-1 {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 30%, #1a6b67 0%, transparent 60%);
+  animation: usam-orb-1 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@utility hero-orb-2 {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 20%, #0a3836 0%, transparent 50%);
+  animation: usam-orb-2 22s ease-in-out infinite alternate-reverse;
+  transform-origin: 80% 20%;
+  will-change: transform;
+}
+@utility hero-orb-3 {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 80%, #0d4f4c 0%, transparent 40%);
+  animation: usam-orb-3 15s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@utility hero-grid {
+  background-image:
+    repeating-linear-gradient(0deg,  rgba(190,207,207,0.04) 0 1px, transparent 1px 60px),
+    repeating-linear-gradient(90deg, rgba(190,207,207,0.04) 0 1px, transparent 1px 60px);
+}
+@utility hero-particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #becfcf;
+  border-radius: 9999px;
+  opacity: 0;
+  animation: usam-particle-drift var(--dur, 28s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@utility packed-pulse {
+  animation: usam-packed-pulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orb-1, .hero-orb-2, .hero-orb-3, .hero-particle, .packed-pulse {
+    animation: none !important;
+  }
+}
+
+@utility usam-input {
+  display: block;
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-usam-border);
+  background-color: white;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  /* Reduced motion — required by spec § 4 */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer base {
+  /* Visible focus ring on every keyboard-focused interactive element. */
+  :where(a, button, [role="button"], input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--usam-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  /* Skip-to-content link — appears on Tab, sits flush with the page top. */
+  .skip-link {
+    position: absolute;
+    inset-inline-start: 0;
+    top: -100px;
+    z-index: 100;
+    background-color: var(--usam-primary);
+    color: #fff;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-bottom-right-radius: 0.5rem;
+    transition: top 0.15s ease;
+  }
+  .skip-link:focus { top: 0; }
+  /* RTL: flip icons that imply forward/back direction. */
+  [dir="rtl"] [data-flip-rtl] { transform: scaleX(-1); }
+  [dir="rtl"] body { font-family: var(--font-arabic); }
+
+  /* Form field shake — applied to invalid fields after submit attempt. */
+  @keyframes usam-shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+  }
+  .usam-field-shake { animation: usam-shake 0.4s ease-in-out; }
+  @media (prefers-reduced-motion: reduce) {
+    .usam-field-shake { animation: none; }
+  }
+}
+
+/* ============================================================
+   FIX-04 Polish — typography, cards, rings, chips, orbits
+   ============================================================ */
+
+/* Section labels: "FLOOR PLAN · DAY 2", "BOOTH DIRECTORY", etc. */
+@utility usam-section-label {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--usam-primary);
+}
+
+/* Page titles — enforces Sora 700 / -0.02em on hero headings */
+@utility usam-page-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Stat numbers — big metric figures */
+@utility usam-stat-number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Unified card surfaces */
+@utility usam-card {
+  background: var(--card);
+  border: 1px solid var(--usam-border);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px rgba(10,56,54,0.06), 0 1px 2px rgba(10,56,54,0.04);
+  transition: box-shadow 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+@utility usam-card-hover {
+  box-shadow: 0 8px 24px rgba(10,56,54,0.10), 0 2px 6px rgba(10,56,54,0.06);
+}
+@utility usam-card-active {
+  border: 1.5px solid #0a3836;
+  box-shadow: 0 0 0 3px rgba(10,56,54,0.08);
+}
+
+/* Top-bar status pill ("Day 1 · 01:43 / 4,081 on floor") */
+@utility usam-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  background-color: rgba(10,56,54,0.06);
+  border: 1px solid rgba(10,56,54,0.12);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--usam-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Match score ring — gentle scale-in on mount */
+@keyframes usam-ring-pop {
+  0%   { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+@utility usam-ring-pop {
+  animation: usam-ring-pop 400ms ease-out both;
+}
+
+/* Notification badge pulse when unread > 0 */
+@keyframes usam-badge-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.2); }
+}
+@utility usam-badge-pulse {
+  animation: usam-badge-pulse 2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* AI Concierge orbital ring */
+@keyframes usam-orbit-ring {
+  0%   { transform: scale(1);   opacity: 0.55; }
+  100% { transform: scale(1.8); opacity: 0;    }
+}
+@utility usam-orbit {
+  position: relative;
+}
+.usam-orbit::before,
+.usam-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(190,207,207,0.55);
+  pointer-events: none;
+  animation: usam-orbit-ring 3s ease-out infinite;
+}
+.usam-orbit::after { animation-delay: 1.5s; }
+
+/* "Ready — head over" subtle pulse */
+@keyframes usam-chip-ready-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(26,138,110,0.45); }
+  50%      { box-shadow: 0 0 0 6px rgba(26,138,110,0); }
+}
+@utility chip-ready-pulse {
+  animation: usam-chip-ready-pulse 2s ease-in-out infinite;
+}
+
+/* Sidebar active-item left border (paired with bg fill via :where) */
+.usam-sidebar-active-border {
+  box-shadow: inset 3px 0 0 0 var(--usam-accent-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .usam-orbit::before, .usam-orbit::after,
+  .usam-badge-pulse, .usam-ring-pop, .chip-ready-pulse {
+    animation: none !important;
+  }
+}
+
